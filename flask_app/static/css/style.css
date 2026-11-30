@@ -1,0 +1,60 @@
+body {
+    background-color: #F8F8F8; /* Light Gray */
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    font-size: 16px;
+    color: #44443B; /* Dark Gray */
+    margin: 0;
+    padding: 0;
+}
+
+nav {
+    background-color: #44443B; /* Dark Gray */
+    color: #EC7A1C; /* Vibrant Orange */
+    padding: 10px;
+}
+
+nav a {
+    color: #EC7A1C; /* Vibrant Orange */
+    text-decoration: none;
+    margin-right: 10px;
+}
+
+/* Observation 16: hover effect on nav links */
+nav a:hover {
+    text-decoration: underline;
+    color: #FFA500;
+}
+
+header {
+    padding: 10px;
+    background: #9B806E; /* Warm Taupe */
+    text-align: center;
+    color: #44443B; /* Dark Gray */
+}
+
+header img {
+    width: 80px;      /* Adjust this value as needed */
+    height: auto;     /* Maintain aspect ratio */
+}
+
+/* Example button styled with deep rust orange */
+button {
+    background-color: #90462C; /* Deep Rust Orange */
+    color: #E6E4E0; /* Light Gray */
+    border: none;
+    padding: 8px 16px;
+    cursor: pointer;
+}
+
+button:hover {
+    background-color: #EC7A1C; /* Vibrant Orange */
+}
+
+/* Observation 20: vertical spacing between form elements */
+form div {
+    margin-bottom: 10px;
+}
+
+main {
+    padding: 15px 25px;
+}

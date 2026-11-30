@@ -1,0 +1,12 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>Login</h2>
+<form method="POST">
+    {{ form.hidden_tag() }}
+    {# Observations 2, 15, 17: placeholder text, default (see README note), CSS class #}
+    {{ form.email.label }} {{ form.email(placeholder="Enter your email", default="student@tup.edu.ph", class_="input-field") }}<br>
+    {{ form.password.label }} {{ form.password(placeholder="Enter your password") }}<br>
+    {# Observation 8: Bootstrap primary button #}
+    {{ form.submit(class_="btn btn-primary") }}
+</form>
+{% endblock %}

@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Profile Manager</title>
+    <style>
+        body { font-family: 'Segoe UI', sans-serif; background:#F8F8F8; color:#44443B; margin:0; }
+        nav { background:#44443B; padding:10px; } nav a { color:#EC7A1C; margin-right:12px; text-decoration:none; }
+        main { max-width:520px; margin:20px auto; } .flash { color:#b00020; }
+        img.avatar { width:140px; height:140px; object-fit:cover; border-radius:50%; border:3px solid #EC7A1C; }
+        button, input[type=submit] { background:#90462C; color:#E6E4E0; border:none; padding:8px 16px; cursor:pointer; }
+        .err { color:#b00020; font-size:.9em; }
+    </style>
+</head>
+<body>
+<nav>
+    {% if current_user.is_authenticated %}<a href="{{ url_for('dashboard') }}">Dashboard</a><a href="{{ url_for('logout') }}">Logout</a>
+    {% else %}<a href="{{ url_for('login') }}">Login</a><a href="{{ url_for('register') }}">Register</a>{% endif %}
+</nav>
+<main>
+    {% for msg in get_flashed_messages() %}<p class="flash">{{ msg }}</p>{% endfor %}
+    {% block content %}{% endblock %}
+</main>
+</body>
+</html>

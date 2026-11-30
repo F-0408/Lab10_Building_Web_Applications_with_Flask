@@ -1,0 +1,26 @@
+{% extends 'base.html' %}
+{% block content %}
+{% if current_user.role == 'admin' %}
+    <h2>Admin Dashboard</h2>
+    <form method="POST" action="{{ url_for('add_student') }}">
+        {{ form.hidden_tag() }}
+        {{ form.full_name(placeholder="Full name") }} {{ form.email(placeholder="Email") }} {{ form.submit() }}
+    </form>
+{% else %}
+    <h2>Student List (read-only)</h2>
+{% endif %}
+<p>Total Students: {{ students|length }}</p>
+<ul>
+{% for s in students %}
+    <li><strong>{{ s.full_name }}</strong> ({{ s.email }})
+        {% if current_user.role == 'admin' %}
+        <form method="POST" action="{{ url_for('delete_student', student_id=s.id) }}" style="display:inline">
+            <button type="submit">Delete</button>
+        </form>
+        {% endif %}
+    </li>
+{% else %}
+    <li>No students yet.</li>
+{% endfor %}
+</ul>
+{% endblock %}
